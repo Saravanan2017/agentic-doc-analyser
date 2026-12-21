@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="adiaGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="10" fill="url(#adiaGrad)"/>
+  <path d="M13 10.5C13 9.67157 13.6716 9 14.5 9H22.3787C22.7765 9 23.158 9.15804 23.4393 9.43934L27.5607 13.5607C27.842 13.842 28 14.2235 28 14.6213V29.5C28 30.3284 27.3284 31 26.5 31H14.5C13.6716 31 13 30.3284 13 29.5V10.5Z" stroke="white" stroke-width="2" fill="rgba(255,255,255,0.12)"/>
+  <path d="M22.5 9.5V14.5H27.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16.5 19.5H24.5M16.5 23.5H22.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="26.5" cy="25.5" r="4.5" fill="#10B981" stroke="white" stroke-width="1.75"/>
+  <path d="M25 25.5L26 26.5L28 24.5" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+

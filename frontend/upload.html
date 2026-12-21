@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Documents - Vijayan's Agentic Document Intelligence</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+  <link href="css/dashboard.css" rel="stylesheet">
+  <link href="css/responsive.css" rel="stylesheet">
+</head>
+<body data-page="upload">
+  <div class="app-layout">
+    <div id="sidebar-mount"></div>
+    <div class="app-main">
+      <div id="topbar-mount"></div>
+
+      <main class="app-content">
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div class="saas-card">
+              <div class="saas-card-header">
+                <div>
+                  <h2 class="h6 fw-700 mb-0">Upload Multiple Documents for AI Analysis</h2>
+                  <small class="text-muted-custom">Supported formats: PDF, DOCX, and TXT (Max 25 MB per file &bull; Multi-file supported)</small>
+                </div>
+              </div>
+              <div class="saas-card-body">
+                <div class="upload-dropzone" id="dropzone" tabindex="0" role="button" aria-label="Drag and drop documents here or click to browse">
+                  <div class="upload-icon-circle">
+                    <i data-lucide="upload-cloud" style="width:28px;height:28px;"></i>
+                  </div>
+                  <h3 class="h5 fw-700 text-navy mb-1">Drag & drop one or more documents here</h3>
+                  <p class="text-muted-custom small mb-3">Upload multiple PDFs, DOCX, or TXT files to extract text, check for errors, and enable cross-document AI Q&amp;A</p>
+                  <button type="button" class="btn btn-brand" id="browseFilesBtn">
+                    <i data-lucide="folder-open" style="width:17px;height:17px;"></i>
+                    Browse Files
+                  </button>
+                  <input type="file" id="fileInput" class="d-none" accept=".pdf,.docx,.txt" multiple>
+                </div>
+
+                <!-- Selected File Queue -->
+                <div id="fileQueueWrap" class="mt-4 d-none">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="fw-600 text-navy small" id="queueSummaryLabel">0 files selected</span>
+                    <button type="button" class="btn btn-outline-subtle btn-sm" id="clearAllBtn">Clear Queue</button>
+                  </div>
+                  <div id="fileQueueList" class="d-flex flex-column gap-2"></div>
+                </div>
+
+                <!-- Overall Progress -->
+                <div id="uploadProgressWrap" class="mt-3 d-none">
+                  <div class="d-flex justify-content-between small mb-1">
+                    <span class="fw-600 text-navy" id="uploadStatusLabel">Processing documents...</span>
+                    <span class="fw-600 text-primary" id="uploadPercentLabel">0%</span>
+                  </div>
+                  <div class="progress" style="height:8px;border-radius:999px;">
+                    <div id="uploadProgressBar" class="progress-bar" role="progressbar" style="width:0%;background:var(--gradient-brand);"></div>
+                  </div>
+                </div>
+
+                <div id="uploadAlertBox" class="mt-3 d-none"></div>
+
+                <div class="d-flex flex-wrap justify-content-end gap-2 mt-4">
+                  <button type="button" class="btn btn-outline-subtle" id="uploadOnlyBtn" disabled>
+                    Upload &amp; Parse All
+                  </button>
+                  <button type="button" class="btn btn-brand" id="analyzeNowBtn" disabled>
+                    <i data-lucide="sparkles" style="width:17px;height:17px;"></i>
+                    Upload &amp; Open Analyzer
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="saas-card">
+              <div class="saas-card-header">
+                <h3 class="h6 fw-700 mb-0">Real-Time Error &amp; Quality Checks</h3>
+              </div>
+              <div class="saas-card-body d-flex flex-column gap-3">
+                <div class="d-flex gap-3">
+                  <span class="badge-soft badge-soft-primary" style="height:28px;">1</span>
+                  <div>
+                    <div class="fw-600 small">Format &amp; Integrity Check</div>
+                    <div class="text-muted-custom small">Detects unsupported formats, 0-byte empty files, oversized files (&gt;25 MB), and corrupted PDFs/DOCX.</div>
+                  </div>
+                </div>
+                <div class="d-flex gap-3">
+                  <span class="badge-soft badge-soft-primary" style="height:28px;">2</span>
+                  <div>
+                    <div class="fw-600 small">Encryption &amp; OCR Detection</div>
+                    <div class="text-muted-custom small">Flags password-protected PDFs and scanned/image-only pages that have no extractable text.</div>
+                  </div>
+                </div>
+                <div class="d-flex gap-3">
+                  <span class="badge-soft badge-soft-primary" style="height:28px;">3</span>
+                  <div>
+                    <div class="fw-600 small">Page-Indexed RAG Ready</div>
+                    <div class="text-muted-custom small">Indexes every page so AI Chat can cite exact page numbers and abstain when evidence is missing.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Real Client-Side PDF & DOCX Parsers -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/upload.js"></script>
+</body>
+</html>
